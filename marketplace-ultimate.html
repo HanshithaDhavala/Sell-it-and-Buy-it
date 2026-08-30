@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopCircle - Ultimate Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { transition: all 0.3s ease; }
+        
+        /* Theme Styles */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        /* Nature Theme (Default) */
+        .theme-nature {
+            background: linear-gradient(135deg, #10b981 0%, #059669 25%, #34d399 50%, #6ee7b7 75%, #a7f3d0 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        /* Rainbow Theme */
+        .theme-rainbow {
+            background: linear-gradient(135deg, #ff0000 0%, #ff7f00 14%, #ffff00 28%, #00ff00 42%, #0000ff 57%, #4b0082 71%, #9400d3 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+        }
+        
+        /* Water Theme */
+        .theme-water {
+            background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 25%, #06b6d4 50%, #67e8f9 75%, #cffafe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        /* BTS Theme */
+        .theme-bts {
+            background: linear-gradient(135deg, #1a0033 0%, #2d0052 25%, #5a0080 50%, #8b00cc 75%, #c200ff 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        /* Floral Theme */
+        .theme-floral {
+            background: linear-gradient(135deg, #f91f88 0%, #f5569c 25%, #ffa6c1 50%, #ffd6e0 75%, #ffe5f0 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        /* Rough/Dark Theme */
+        .theme-rough {
+            background: linear-gradient(135deg, #1f2937 0%, #374151 25%, #4b5563 50%, #6b7280 75%, #9ca3af 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        /* Summer Theme */
+        .theme-summer {
+            background: linear-gradient(135deg, #fbbf24 0%, #fcd34d 25%, #fef3c7 50%, #ffa500 75%, #ff8c00 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        /* Ocean Theme */
+        .theme-ocean {
+            background: linear-gradient(135deg, #0c4a6e 0%, #075985 25%, #0369a1 50%, #0ea5e9 75%, #7dd3fc 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        /* Forest Theme */
+        .theme-forest {
+            background: linear-gradient(135deg, #15803d 0%, #16a34a 25%, #22c55e 50%, #86efac 75%, #dcfce7 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        /* Sunset Theme */
+        .theme-sunset {
+            background: linear-gradient(135deg, #dc2626 0%, #f97316 25%, #fbbf24 50%, #fcd34d 75%, #fef08a 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        /* Galaxy Theme */
+        .theme-galaxy {
+            background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 25%, #6366f1 50%, #a78bfa 75%, #e9d5ff 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.5s; }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .product-card { cursor: pointer; }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        
+        .chat-bubble { margin: 10px 0; padding: 10px 15px; border-radius: 15px; max-width: 70%; }
+        .chat-bubble.ai { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .chat-bubble.user { background: #e0e7ff; color: #333; margin-left: auto; }
+        
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        
+        .modal-content { background: white; border-radius: 15px; padding: 30px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; }
+        
+        .category-badge { padding: 8px 16px; border-radius: 20px; font-weight: 600; cursor: pointer; margin: 5px; display: inline-block; }
+        .category-badge:hover { transform: scale(1.05); }
+        
+        .theme-btn { padding: 10px 15px; margin: 5px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s; }
+        .theme-btn:hover { transform: scale(1.05); }
+        
+        .gradient-text { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    </style>
+</head>
+<body class="theme-nature">
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal active">
+        <div class="modal-content">
+            <h2 class="text-3xl font-bold gradient-text mb-6">Welcome to ShopCircle</h2>
+            <div class="space-y-4">
+                <input type="text" id="username" placeholder="Enter username or email" class="w-full px-4 py-3 border-2 border-purple-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                <input type="password" id="password" placeholder="Enter password" class="w-full px-4 py-3 border-2 border-purple-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                <button onclick="handleLogin()" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-bold hover:shadow-lg">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <div class="text-center">
+                    <p class="text-gray-600 mb-3">Don't have an account?</p>
+                    <button onclick="showSignup()" class="text-purple-600 hover:text-purple-700 font-bold">Create New Account →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <h2 class="text-3xl font-bold gradient-text mb-6">Create Account</h2>
+            <div class="space-y-4">
+                <input type="text" id="signupName" placeholder="Full name" class="w-full px-4 py-3 border-2 border-purple-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                <input type="email" id="signupEmail" placeholder="Email" class="w-full px-4 py-3 border-2 border-purple-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                <input type="password" id="signupPassword" placeholder="Password" class="w-full px-4 py-3 border-2 border-purple-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                <input type="text" id="signupLocation" placeholder="City" class="w-full px-4 py-3 border-2 border-purple-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                <button onclick="handleSignup()" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-bold hover:shadow-lg">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                <button onclick="showLogin()" class="w-full border-2 border-purple-600 text-purple-600 py-3 rounded-lg font-bold hover:bg-purple-50">
+                    Back to Login
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="glass-effect fixed top-0 left-0 right-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showPage('home')">
+                <div class="text-4xl">🛍️</div>
+                <div>
+                    <h1 class="text-2xl font-bold gradient-text">ShopCircle</h1>
+                    <p class="text-xs text-gray-500">Buy • Sell • Connect</p>
+                </div>
+            </div>
+            
+            <nav class="flex items-center gap-4 flex-wrap">
+                <button onclick="showPage('home')" class="text-gray-700 hover:text-purple-600 font-medium">
+                    <i class="fas fa-home"></i> Home
+                </button>
+                <button onclick="showPage('browse')" class="text-gray-700 hover:text-purple-600 font-medium">
+                    <i class="fas fa-search"></i> Browse
+                </button>
+                <button onclick="showPage('sell')" class="text-gray-700 hover:text-purple-600 font-medium">
+                    <i class="fas fa-plus"></i> Sell
+                </button>
+                <button onclick="showPage('chat')" class="text-gray-700 hover:text-purple-600 font-medium">
+                    <i class="fas fa-comments"></i> Chat
+                </button>
+                <button onclick="showPage('cart')" class="text-gray-700 hover:text-purple-600 font-medium">
+                    <i class="fas fa-shopping-cart"></i> Cart
+                </button>
+                <div class="relative group">
+                    <button class="text-gray-700 hover:text-purple-600 font-medium">
+                        <i class="fas fa-palette"></i> Themes
+                    </button>
+                    <div class="absolute hidden group-hover:block bg-white shadow-xl rounded-lg p-4 mt-2 right-0 w-96 z-50">
+                        <h4 class="font-bold mb-3 text-gray-800">Choose Your Theme</h4>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="setTheme('nature')" class="theme-btn bg-green-500 text-white">🌿 Nature</button>
+                            <button onclick="setTheme('rainbow')" class="theme-btn bg-gradient-to-r from-red-500 via-yellow-500 to-purple-500 text-white">🌈 Rainbow</button>
+                            <button onclick="setTheme('water')" class="theme-btn bg-blue-500 text-white">💧 Water</button>
+                            <button onclick="setTheme('bts')" class="theme-btn bg-purple-800 text-white">👑 BTS</button>
+                            <button onclick="setTheme('floral')" class="theme-btn bg-pink-500 text-white">🌸 Floral</button>
+                            <button onclick="setTheme('rough')" class="theme-btn bg-gray-700 text-white">🖤 Rough</button>
+                            <button onclick="setTheme('summer')" class="theme-btn bg-yellow-500 text-white">☀️ Summer</button>
+                            <button onclick="setTheme('ocean')" class="theme-btn bg-cyan-600 text-white">🌊 Ocean</button>
+                            <button onclick="setTheme('forest')" class="theme-btn bg-emerald-700 text-white">🌲 Forest</button>
+                            <button onclick="setTheme('sunset')" class="theme-btn bg-orange-500 text-white">🌅 Sunset</button>
+                            <button onclick="setTheme('galaxy')" class="theme-btn bg-indigo-900 text-white">🌌 Galaxy</button>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="handleLogout()" class="text-gray-700 hover:text-red-600 font-medium">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active pt-24">
+        <section class="text-center text-white py-24 px-4">
+            <h2 class="text-5xl md:text-6xl font-bold mb-6">🛍️ Ultimate Marketplace</h2>
+            <p class="text-xl mb-12">Buy anything • Sell everything • Connect with millions</p>
+            <div class="flex gap-4 justify-center flex-wrap">
+                <button onclick="showPage('browse')" class="bg-white text-purple-600 px-10 py-4 rounded-lg font-bold hover:bg-blue-50 shadow-lg">
+                    Start Shopping
+                </button>
+                <button onclick="showPage('sell')" class="bg-gradient-to-r from-pink-500 to-red-500 text-white px-10 py-4 rounded-lg font-bold hover:shadow-lg">
+                    Sell Now
+                </button>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="max-w-7xl mx-auto px-4 py-12">
+            <h3 class="text-3xl font-bold text-white mb-8 text-center">📂 Shop by Category</h3>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="category-badge bg-white text-gray-800 cursor-pointer" onclick="filterByCategory('Electronics')">
+                    📱 Electronics
+                </div>
+                <div class="category-badge bg-white text-gray-800 cursor-pointer" onclick="filterByCategory('Fashion')">
+                    👗 Fashion
+                </div>
+                <div class="category-badge bg-white text-gray-800 cursor-pointer" onclick="filterByCategory('Home')">
+                    🏠 Home
+                </div>
+                <div class="category-badge bg-white text-gray-800 cursor-pointer" onclick="filterByCategory('Books')">
+                    📚 Books
+                </div>
+                <div class="category-badge bg-white text-gray-800 cursor-pointer" onclick="filterByCategory('Art')">
+                    🎨 Art
+                </div>
+                <div class="category-badge bg-white text-gray-800 cursor-pointer" onclick="filterByCategory('Kids')">
+                    🧸 Kids
+                </div>
+                <div class="category-badge bg-white text-gray-800 cursor-pointer" onclick="filterByCategory('Furniture')">
+                    🪑 Furniture
+                </div>
+                <div class="category-badge bg-white text-gray-800 cursor-pointer" onclick="filterByCategory('Appliances')">
+                    ⚡ Appliances
+                </div>
+                <div class="category-badge bg-white text-gray-800 cursor-pointer" onclick="filterByCategory('Sports')">
+                    ⚽ Sports
+                </div>
+                <div class="category-badge bg-white text-gray-800 cursor-pointer" onclick="filterByCategory('Pets')">
+                    🐾 Pets
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="max-w-7xl mx-auto px-4 py-12 pb-24">
+            <h3 class="text-3xl font-bold text-white mb-10 text-center">⭐ Featured Products</h3>
+            <div id="featuredProducts" class="grid grid-cols-2 md:grid-cols-4 gap-6"></div>
+        </section>
+    </div>
+
+    <!-- BROWSE PAGE -->
+    <div id="browse" class="page pt-24">
+        <div class="max-w-7xl mx-auto px-4 py-12 pb-24">
+            <div class="glass-effect p-6 rounded-xl mb-8">
+                <h2 class="text-3xl font-bold gradient-text mb-6">🔍 Discover Products</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <input type="text" id="searchInput" placeholder="Search products..." 
+                        class="w-full px-4 py-3 border-2 border-purple-200 rounded-lg focus:ring-2 focus:ring-purple-500"
+                        onkeyup="filterProducts()">
+                    <select id="categoryFilter" class="px-4 py-3 border-2 border-purple-200 rounded-lg focus:ring-2 focus:ring-purple-500" onchange="filterProducts()">
+                        <option value="">All Categories</option>
+                        <option value="Electronics">📱 Electronics</option>
+                        <option value="Fashion">👗 Fashion</option>
+                        <option value="Home">🏠 Home</option>
+                        <option value="Books">📚 Books</option>
+                        <option value="Art">🎨 Art</option>
+                        <option value="Kids">🧸 Kids</option>
+                        <option value="Furniture">🪑 Furniture</option>
+                        <option value="Appliances">⚡ Appliances</option>
+                        <option value="Sports">⚽ Sports</option>
+                        <option value="Pets">🐾 Pets</option>
+                    </select>
+                    <select id="conditionFilter" class="px-4 py-3 border-2 border-purple-200 rounded-lg focus:ring-2 focus:ring-purple-500" onchange="filterProducts()">
+                        <option value="">All Conditions</option>
+                        <option value="Brand new">✨ Brand New</option>
+                        <option value="Like new">⭐ Like New</option>
+                        <option value="Gently used">👍 Gently Used</option>
+                    </select>
+                    <select id="priceFilter" class="px-4 py-3 border-2 border-purple-200 rounded-lg focus:ring-2 focus:ring-purple-500" onchange="filterProducts()">
+                        <option value="">All Prices</option>
+                        <option value="0-1000">Under ₹1,000</option>
+                        <option value="1000-10000">₹1,000 - ₹10,000</option>
+                        <option value="10000+">₹10,000+</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-4 gap-6"></div>
+        </div>
+    </div>
+
+    <!-- SELL PAGE -->
+    <div id="sell" class="page pt-24">
+        <div class="max-w-4xl mx-auto px-4 py-12 pb-24">
+            <div class="glass-effect p-8 rounded-xl">
+                <h2 class="text-3xl font-bold gradient-text mb-2">📦 List Your Item</h2>
+                <p class="text-gray-600 mb-8">Earn money by selling items you don't use anymore</p>
+
+                <form onsubmit="handleSellSubmit(event)" class="space-y-6">
+                    <!-- Image Upload Section -->
+                    <div>
+                        <label class="block text-lg font-bold text-gray-800 mb-4">
+                            <i class="fas fa-images"></i> Product Images
+                        </label>
+                        <div id="imageUploadArea" class="border-2 border-dashed border-purple-300 rounded-lg p-8 text-center cursor-pointer hover:bg-purple-50 transition">
+                            <i class="fas fa-cloud-upload-alt text-4xl text-purple-500 mb-4"></i>
+                            <p class="text-gray-700 font-semibold mb-2">Click or drag images here</p>
+                            <p class="text-gray-500 text-sm">Supports: JPG, PNG (up to 5 images)</p>
+                            <input type="file" id="productImages" accept="image/*" multiple hidden onchange="handleImageUpload(event)">
+                        </div>
+                        <div id="imagePreview" class="mt-4 grid grid-cols-4 gap-4"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block font-bold text-gray-800 mb-2">📝 Item Name *</label>
+                            <input type="text" id="itemName" placeholder="e.g., iPhone 12, Vintage Dress" 
+                                class="w-full px-4 py-3 border-2 border-purple-200 rounded-lg focus:ring-2 focus:ring-purple-500" required>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-gray-800 mb-2">📂 Category *</label>
+                            <select id="itemCategory" class="w-full px-4 py-3 border-2 border-purple-200 rounded-lg focus:ring-2 focus:ring-purple-500" required>
+                                <option value="">Select category</option>
+                                <option value="Electronics">📱 Electronics</option>
+                                <option value="Fashion">👗 Fashion</option>
+                                <option value="Home">🏠 Home</option>
+                                <option value="Books">📚 Books</option>
+                                <option value="Art">🎨 Art</option>
+                                <option value="Kids">🧸 Kids</option>
+                                <option value="Furniture">🪑 Furniture</option>
+                                <option value="Appliances">⚡ Appliances</option>
+                                <option value="Sports">⚽ Sports</option>
+                                <option value="Pets">🐾 Pets</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-gray-800 mb-2">✨ Condition *</label>
+                            <select id="itemCondition" class="w-full px-4 py-3 border-2 border-purple-200 rounded-lg focus:ring-2 focus:ring-purple-500" required>
+                                <option value="">Select condition</option>
+                                <option value="Brand new">Brand new</option>
+                                <option value="Like new">Like new</option>
+                                <option value="Gently used">Gently used</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-gray-800 mb-2">📍 Location *</label>
+                            <input type="text" id="itemLocation" placeholder="City, State" 
+                                class="w-full px-4 py-3 border-2 border-purple-200 rounded-lg focus:ring-2 focus:ring-purple-500" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-gray-800 mb-2">📋 Description *</label>
+                        <textarea id="itemDescription" placeholder="Describe your item in detail..."
+                            class="w-full px-4 py-3 border-2 border-purple-200 rounded-lg focus:ring-2 focus:ring-purple-500 resize-none h-32" required></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block font-bold text-gray-800 mb-2">💰 Asking Price (₹) *</label>
+                            <input type="number" id="askingPrice" placeholder="Your asking price" 
+                                class="w-full px-4 py-3 border-2 border-purple-200 rounded-lg focus:ring-2 focus:ring-purple-500" min="0" required>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-gray-800 mb-2">🏷️ Original Price (₹)</label>
+                            <input type="number" id="originalPrice" placeholder="Original retail price"
+                                class="w-full px-4 py-3 border-2 border-purple-200 rounded-lg focus:ring-2 focus:ring-purple-500" min="0">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 rounded-lg font-bold text-lg hover:shadow-lg">
+                        <i class="fas fa-arrow-up"></i> List Item for Sale
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI CHATBOT - SOOPY -->
+    <div id="soopyChat" class="fixed bottom-6 right-6 z-40 hidden flex-col" style="width: 350px; height: 500px;">
+        <div class="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-4 rounded-t-xl flex justify-between items-center">
+            <div>
+                <p class="font-bold">🤖 Soopy</p>
+                <p class="text-xs text-purple-100">AI Shopping Assistant</p>
+            </div>
+            <button onclick="toggleSoopy()" class="text-white hover:text-gray-200">✕</button>
+        </div>
+        <div id="soopyMessages" class="flex-1 overflow-y-auto p-4 space-y-3" style="background: white;"></div>
+        <div class="p-4 border-t flex gap-2">
+            <input type="text" id="soopyInput" placeholder="Ask Soopy..." 
+                class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500"
+                onkeypress="handleSoopyKeypress(event)">
+            <button onclick="sendToSoopy()" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700">
+                <i class="fas fa-send"></i>
+            </button>
+        </div>
+    </div>
+
+    <button onclick="toggleSoopy()" class="fixed bottom-6 right-6 z-30 w-16 h-16 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-xl hover:shadow-2xl flex items-center justify-center text-2xl" id="soopyToggle">
+        🤖
+    </button>
+
+    <!-- CHAT PAGE -->
+    <div id="chat" class="page pt-24">
+        <div class="max-w-4xl mx-auto px-4 py-12 pb-24">
+            <div class="glass-effect rounded-xl overflow-hidden">
+                <div class="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-6 flex justify-between items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold">💬 Messages</h2>
+                        <p class="text-purple-100">Connect with buyers and sellers</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-0 min-h-96">
+                    <div class="border-r border-gray-200 p-4">
+                        <h3 class="font-bold text-gray-800 mb-4">Conversations</h3>
+                        <div id="conversationsList" class="space-y-2"></div>
+                    </div>
+
+                    <div class="md:col-span-3 flex flex-col">
+                        <div id="chatHeader" class="p-6 border-b border-gray-200 bg-gray-50">
+                            <p class="text-sm text-gray-500">Select a conversation to start chatting</p>
+                        </div>
+                        <div id="chatMessages" class="flex-1 p-6 overflow-y-auto bg-white" style="min-height: 300px;"></div>
+                        <div id="chatInput" class="p-4 border-t border-gray-200 hidden">
+                            <div class="flex gap-2">
+                                <input type="text" id="messageInput" placeholder="Type a message..." 
+                                    class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500"
+                                    onkeypress="handleChatKeypress(event)">
+                                <button onclick="sendMessage()" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700">
+                                    <i class="fas fa-send"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART PAGE -->
+    <div id="cart" class="page pt-24">
+        <div class="max-w-6xl mx-auto px-4 py-12 pb-24">
+            <div class="glass-effect p-8 rounded-xl">
+                <h2 class="text-3xl font-bold gradient-text mb-8">🛒 Shopping Cart</h2>
+                <div id="cartContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <button onclick="closeProductModal()" class="float-right text-gray-400 hover:text-gray-600 text-2xl">✕</button>
+            <div id="productDetails"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentTheme = 'nature';
+        let currentUser = null;
+        let loggedIn = false;
+        
+        // Enhanced product data with many items across all categories
+        const sampleProducts = [
+            // Electronics
+            { id: 1, name: 'iPhone 15 Pro', category: 'Electronics', condition: 'Like new', price: 89999, originalPrice: 139999, image: 'https://images.unsplash.com/photo-1592286927505-1def25115558?w=400&h=400&fit=crop', seller: 'Tech Store Delhi', rating: 4.9, reviews: 156, description: 'iPhone 15 Pro, 256GB, Space Black. All accessories included.' },
+            { id: 2, name: 'Samsung Galaxy S24', category: 'Electronics', condition: 'Brand new', price: 79999, originalPrice: 109999, image: 'https://images.unsplash.com/photo-1511707267537-b85faf00021e?w=400&h=400&fit=crop', seller: 'Samsung Hub', rating: 4.8, reviews: 234, description: 'Samsung Galaxy S24, 256GB, Phantom Black. Sealed box.' },
+            { id: 3, name: 'MacBook Pro M3', category: 'Electronics', condition: 'Like new', price: 129999, originalPrice: 199999, image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=400&fit=crop', seller: 'Apple Store Mumbai', rating: 4.9, reviews: 189, description: 'MacBook Pro 14", M3 Max, 512GB, Space Grey. Perfect condition.' },
+            { id: 4, name: 'Sony WH-1000XM5 Headphones', category: 'Electronics', condition: 'Like new', price: 24999, originalPrice: 34999, image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop', seller: 'Audio World', rating: 4.7, reviews: 98, description: 'Sony noise cancelling headphones, barely used.' },
+            { id: 5, name: 'iPad Air 6th Gen', category: 'Electronics', condition: 'Brand new', price: 59999, originalPrice: 79999, image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=400&fit=crop', seller: 'Tech Hub', rating: 4.8, reviews: 145, description: 'iPad Air, 256GB, Space Grey. Sealed, with warranty.' },
+            
+            // Fashion
+            { id: 6, name: 'Leather Jacket', category: 'Fashion', condition: 'Gently used', price: 8999, originalPrice: 25000, image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop', seller: 'Fashion Hub', rating: 4.9, reviews: 67, description: 'Premium black leather jacket, size M. Worn 3-4 times.' },
+            { id: 7, name: 'Designer Handbag', category: 'Fashion', condition: 'Like new', price: 12999, originalPrice: 35000, image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&h=400&fit=crop', seller: 'Luxury Store', rating: 4.8, reviews: 89, description: 'Louis Vuitton style handbag, barely used, perfect gift.' },
+            { id: 8, name: 'Designer Sneakers', category: 'Fashion', condition: 'Like new', price: 5999, originalPrice: 12999, image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop', seller: 'Shoe Paradise', rating: 4.9, reviews: 156, description: 'Nike Air Max 90, Size 9 UK, white/black. Worn once.' },
+            { id: 9, name: 'Summer Dress', category: 'Fashion', condition: 'Brand new', price: 1999, originalPrice: 4999, image: 'https://images.unsplash.com/photo-1595777712802-5c3d0ad51d23?w=400&h=400&fit=crop', seller: 'Fashion Online', rating: 4.7, reviews: 45, description: 'Yellow summer dress, size S-M. Never worn, with tags.' },
+            
+            // Home
+            { id: 10, name: 'Sofa Set', category: 'Home', condition: 'Like new', price: 34999, originalPrice: 89999, image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=400&fit=crop', seller: 'Furniture Mart', rating: 4.8, reviews: 78, description: '3-seater sofa, grey, excellent condition, barely used.' },
+            { id: 11, name: 'Dining Table', category: 'Home', condition: 'Gently used', price: 19999, originalPrice: 45000, image: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=400&h=400&fit=crop', seller: 'Home Decor', rating: 4.7, reviews: 56, description: 'Wooden dining table for 6, brown finish, solid wood.' },
+            { id: 12, name: 'Bed Frame', category: 'Home', condition: 'Like new', price: 24999, originalPrice: 65000, image: 'https://images.unsplash.com/photo-1540932239986-310128078e38?w=400&h=400&fit=crop', seller: 'Sleep Store', rating: 4.9, reviews: 134, description: 'Queen size bed frame, white, orthopedic support.' },
+            
+            // Books
+            { id: 13, name: 'Clean Code Book', category: 'Books', condition: 'Like new', price: 599, originalPrice: 1299, image: 'https://images.unsplash.com/photo-1507842217343-583f7270bfba?w=400&h=400&fit=crop', seller: 'Book Store', rating: 4.7, reviews: 45, description: 'Clean Code by Robert C. Martin, hardcover, pristine.' },
+            { id: 14, name: 'The Midnight Library', category: 'Books', condition: 'Like new', price: 349, originalPrice: 799, image: 'https://images.unsplash.com/photo-1507842217343-583f7270bfba?w=400&h=400&fit=crop', seller: 'Book Lovers', rating: 4.8, reviews: 67, description: 'The Midnight Library by Matt Haig, like new condition.' },
+            
+            // Art
+            { id: 15, name: 'Abstract Painting', category: 'Art', condition: 'Like new', price: 4999, originalPrice: 12000, image: 'https://images.unsplash.com/photo-1578926314433-c6e7ad7eb744?w=400&h=400&fit=crop', seller: 'Art Gallery', rating: 4.9, reviews: 34, description: 'Modern abstract canvas art, 24x36 inches, vibrant colors.' },
+            { id: 16, name: 'Ceramic Vase', category: 'Art', condition: 'Brand new', price: 1999, originalPrice: 5000, image: 'https://images.unsplash.com/photo-1578926314433-c6e7ad7eb744?w=400&h=400&fit=crop', seller: 'Artisan Store', rating: 4.8, reviews: 23, description: 'Handmade ceramic vase, blue and white patterns.' },
+            
+            // Kids
+            { id: 17, name: 'LEGO Set', category: 'Kids', condition: 'Like new', price: 2999, originalPrice: 6999, image: 'https://images.unsplash.com/photo-1585752116191-badec582fcf8?w=400&h=400&fit=crop', seller: 'Toy Store', rating: 4.9, reviews: 89, description: 'LEGO Star Wars set, 500+ pieces, complete, sorted.' },
+            { id: 18, name: 'Kids Bicycle', category: 'Kids', condition: 'Gently used', price: 3499, originalPrice: 8999, image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop', seller: 'Kids Shop', rating: 4.8, reviews: 45, description: '12-inch kids bicycle, blue, training wheels included.' },
+            
+            // Furniture
+            { id: 19, name: 'Office Chair', category: 'Furniture', condition: 'Like new', price: 9999, originalPrice: 24999, image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=400&fit=crop', seller: 'Office Supplies', rating: 4.8, reviews: 67, description: 'Ergonomic office chair, black, lumbar support.' },
+            { id: 20, name: 'Bookshelf', category: 'Furniture', condition: 'Like new', price: 5999, originalPrice: 14999, image: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=400&h=400&fit=crop', seller: 'Furniture Online', rating: 4.7, reviews: 34, description: '5-shelf wooden bookshelf, brown, solid construction.' },
+            
+            // Appliances
+            { id: 21, name: 'Washing Machine', category: 'Appliances', condition: 'Like new', price: 24999, originalPrice: 59999, image: 'https://images.unsplash.com/photo-1584622181563-430f63602d4b?w=400&h=400&fit=crop', seller: 'Appliance Store', rating: 4.8, reviews: 78, description: 'LG front-load washing machine, 7kg, energy efficient.' },
+            { id: 22, name: 'Microwave Oven', category: 'Appliances', condition: 'Like new', price: 8999, originalPrice: 18999, image: 'https://images.unsplash.com/photo-1584622181563-430f63602d4b?w=400&h=400&fit=crop', seller: 'Kitchen Store', rating: 4.9, reviews: 56, description: 'Samsung microwave, 25L, convection mode, like new.' },
+            
+            // Sports
+            { id: 23, name: 'Yoga Mat', category: 'Sports', condition: 'Like new', price: 1499, originalPrice: 3999, image: 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&h=400&fit=crop', seller: 'Fitness Store', rating: 4.8, reviews: 45, description: 'Premium yoga mat, 6mm thick, non-slip, purple.' },
+            { id: 24, name: 'Dumbbells Set', category: 'Sports', condition: 'Like new', price: 4999, originalPrice: 12999, image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=400&fit=crop', seller: 'Gym Equipment', rating: 4.9, reviews: 67, description: '10kg dumbbell pair, hexagonal, perfect for home gym.' },
+            
+            // Pets
+            { id: 25, name: 'Dog Bed', category: 'Pets', condition: 'Brand new', price: 2999, originalPrice: 6999, image: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=400&h=400&fit=crop', seller: 'Pet Shop', rating: 4.8, reviews: 34, description: 'Orthopedic dog bed, large, grey, waterproof cover.' },
+            { id: 26, name: 'Cat Tree', category: 'Pets', condition: 'Like new', price: 3499, originalPrice: 8999, image: 'https://images.unsplash.com/photo-1599599810694-b5ac4dd57aaf?w=400&h=400&fit=crop', seller: 'Pet Paradise', rating: 4.9, reviews: 45, description: '4-level cat tree, beige, scratching posts included.' }
+        ];
+
+        let products = [...sampleProducts];
+        let cart = [];
+        let uploadedImages = [];
+        let currentChat = null;
+        let soopyOpen = false;
+
+        let conversations = [
+            { id: 1, name: 'Raj - iPhone Seller', lastMessage: 'Can we negotiate?' },
+            { id: 2, name: 'Sarah - Jacket Buyer', lastMessage: 'Is it available?' },
+            { id: 3, name: 'Priya - Book Reader', lastMessage: 'Interested in bulk' }
+        ];
+
+        let chatMessages = {
+            1: [{ sender: 'seller', text: 'Hi, thanks for interest!' }],
+            2: [{ sender: 'buyer', text: 'Is it available?' }],
+            3: [{ sender: 'buyer', text: 'Interested?' }]
+        };
+
+        let soopyResponses = {
+            'price': 'We have products in all price ranges! Use the price filter to find what suits your budget.',
+            'shipping': 'Shipping is arranged directly between buyer and seller. You can negotiate delivery details in the chat.',
+            'return': 'Check product condition carefully before buying. We recommend communicating with sellers about return policies.',
+            'payment': 'Payment methods are arranged directly with sellers. Most use UPI, Bank Transfer, or Cash on Delivery.',
+            'seller': 'Become a seller by clicking Sell! List your items with photos and start earning.',
+            'quality': 'All our products are verified. Check ratings and reviews from previous buyers.',
+            'trust': 'We connect real buyers and sellers. Build trust through honest descriptions and communication.',
+            'default': 'I\'m Soopy, your AI shopping assistant! I can help you find products, answer questions about buying/selling, and more. Ask me anything! 😊'
+        };
+
+        // Theme switching
+        function setTheme(theme) {
+            document.body.className = `theme-${theme}`;
+            currentTheme = theme;
+            localStorage.setItem('selectedTheme', theme);
+        }
+
+        // Load saved theme
+        window.addEventListener('load', () => {
+            const savedTheme = localStorage.getItem('selectedTheme') || 'nature';
+            setTheme(savedTheme);
+            renderHome();
+        });
+
+        // Image upload
+        function handleImageUpload(event) {
+            const files = event.target.files;
+            uploadedImages = [];
+            const preview = document.getElementById('imagePreview');
+            preview.innerHTML = '';
+            
+            Array.from(files).forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    uploadedImages.push(e.target.result);
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.className = 'w-full h-24 object-cover rounded-lg border-2 border-purple-200';
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        document.getElementById('imageUploadArea')?.addEventListener('click', () => {
+            document.getElementById('productImages').click();
+        });
+
+        // Authentication
+        function handleLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username && password) {
+                loggedIn = true;
+                currentUser = username;
+                document.getElementById('loginModal').classList.remove('active');
+                showPage('home');
+                renderHome();
+            }
+        }
+
+        function handleSignup() {
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            
+            if (name && email && password) {
+                loggedIn = true;
+                currentUser = name;
+                document.getElementById('signupModal').classList.remove('active');
+                document.getElementById('loginModal').classList.remove('active');
+                showPage('home');
+                renderHome();
+            }
+        }
+
+        function handleLogout() {
+            loggedIn = false;
+            currentUser = null;
+            cart = [];
+            document.getElementById('loginModal').classList.add('active');
+            showPage('home');
+        }
+
+        function showLogin() {
+            document.getElementById('signupModal').classList.remove('active');
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function showSignup() {
+            document.getElementById('loginModal').classList.remove('active');
+            document.getElementById('signupModal').classList.add('active');
+        }
+
+        // Product rendering
+        function renderProductCard(product) {
+            const savings = product.originalPrice ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) : 0;
+            return `
+                <div class="product-card bg-white rounded-xl overflow-hidden border-2 border-gray-100 hover:border-purple-300" onclick="openProductModal(${product.id})">
+                    <div class="relative">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-40 object-cover">
+                        ${savings > 0 ? `<div class="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded font-bold text-sm">-${savings}%</div>` : ''}
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-800 line-clamp-2 mb-2">${product.name}</h4>
+                        <div class="flex items-center gap-1 mb-2">
+                            <span class="text-yellow-500">★</span>
+                            <span class="text-sm font-semibold">${product.rating}</span>
+                            <span class="text-xs text-gray-500">(${product.reviews})</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">${product.location || 'India'}</p>
+                        <div class="flex items-baseline gap-2 mb-3">
+                            <span class="text-xl font-bold text-purple-600">₹${product.price.toLocaleString()}</span>
+                            ${product.originalPrice ? `<span class="text-xs text-gray-400 line-through">₹${product.originalPrice.toLocaleString()}</span>` : ''}
+                        </div>
+                        <button onclick="event.stopPropagation(); addToCart(${product.id})" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-2 rounded-lg font-bold hover:shadow-lg">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            const savings = product.originalPrice ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) : 0;
+            
+            document.getElementById('productDetails').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <img src="${product.image}" alt="${product.name}" class="w-full rounded-lg mb-4">
+                        <button onclick="addToCart(${product.id})" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-bold hover:shadow-lg mb-3">
+                            Add to Cart
+                        </button>
+                        <button class="w-full border-2 border-purple-600 text-purple-600 py-3 rounded-lg font-bold hover:bg-purple-50">
+                            <i class="fas fa-comments"></i> Contact Seller
+                        </button>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-4">${product.name}</h2>
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-yellow-500">★${product.rating}</span>
+                            <span class="text-gray-600">(${product.reviews} reviews)</span>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg mb-6 border-2 border-purple-200">
+                            <div class="text-4xl font-bold text-purple-600 mb-2">₹${product.price.toLocaleString()}</div>
+                            ${product.originalPrice ? `<div class="text-lg text-gray-600 line-through mb-2">₹${product.originalPrice.toLocaleString()}</div><div class="text-green-600 font-bold">Save ${savings}%</div>` : ''}
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between p-3 bg-gray-50 rounded-lg">
+                                <span>Condition:</span>
+                                <span class="font-bold">${product.condition}</span>
+                            </div>
+                            <div class="flex justify-between p-3 bg-gray-50 rounded-lg">
+                                <span>Seller:</span>
+                                <span class="font-bold">${product.seller}</span>
+                            </div>
+                            <div class="flex justify-between p-3 bg-gray-50 rounded-lg">
+                                <span>Category:</span>
+                                <span class="font-bold">${product.category}</span>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg border-2 border-blue-200 mt-6">
+                            <p class="text-sm text-gray-800">${product.description}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+
+        // Cart functions
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            cart.push({...product});
+            alert(`✅ ${product.name} added to cart!`);
+        }
+
+        function renderCart() {
+            const cartContent = document.getElementById('cartContent');
+            if (cart.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="text-center py-16">
+                        <i class="fas fa-shopping-cart text-6xl text-gray-300 mb-4"></i>
+                        <p class="text-xl text-gray-600 mb-6">Your cart is empty</p>
+                        <button onclick="showPage('browse')" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-3 rounded-lg font-bold">
+                            Start Shopping
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            let html = `<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-4">`;
+            
+            cart.forEach((item, idx) => {
+                html += `
+                    <div class="bg-white rounded-xl border-2 border-purple-200 p-6 flex gap-6">
+                        <img src="${item.image}" alt="${item.name}" class="w-24 h-24 object-cover rounded-lg">
+                        <div class="flex-1">
+                            <h3 class="font-bold text-gray-800 text-lg">${item.name}</h3>
+                            <p class="text-sm text-gray-600 mb-2">${item.seller}</p>
+                            <p class="text-2xl font-bold text-purple-600">₹${item.price.toLocaleString()}</p>
+                        </div>
+                        <button onclick="removeFromCart(${idx})" class="text-gray-400 hover:text-red-500 text-2xl">✕</button>
+                    </div>
+                `;
+            });
+
+            html += `</div>
+                <div class="bg-white rounded-xl border-2 border-purple-200 p-6 h-fit">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6">Order Summary</h3>
+                    <div class="space-y-3 mb-6 border-b-2 border-gray-200 pb-4">
+                        <div class="flex justify-between text-gray-600">
+                            <span>Subtotal:</span>
+                            <span>₹${total.toLocaleString()}</span>
+                        </div>
+                        <div class="flex justify-between font-bold text-lg text-gray-900">
+                            <span>Total:</span>
+                            <span>₹${total.toLocaleString()}</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-bold hover:shadow-lg mb-3">
+                        Checkout
+                    </button>
+                    <button onclick="showPage('browse')" class="w-full border-2 border-purple-600 text-purple-600 py-3 rounded-lg font-bold hover:bg-purple-50">
+                        Continue Shopping
+                    </button>
+                </div>
+            </div>`;
+            
+            cartContent.innerHTML = html;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            renderCart();
+        }
+
+        // Sell form
+        function handleSellSubmit(event) {
+            event.preventDefault();
+            
+            if (uploadedImages.length === 0) {
+                alert('Please upload at least one image!');
+                return;
+            }
+
+            const newProduct = {
+                id: products.length + 1,
+                name: document.getElementById('itemName').value,
+                category: document.getElementById('itemCategory').value,
+                condition: document.getElementById('itemCondition').value,
+                price: parseInt(document.getElementById('askingPrice').value),
+                originalPrice: document.getElementById('originalPrice').value ? parseInt(document.getElementById('originalPrice').value) : null,
+                image: uploadedImages[0], // Use the first uploaded image
+                seller: currentUser || 'You',
+                rating: 5,
+                reviews: 0,
+                description: document.getElementById('itemDescription').value,
+                location: document.getElementById('itemLocation').value,
+                postedDays: 0
+            };
+            
+            products.unshift(newProduct);
+            event.target.reset();
+            uploadedImages = [];
+            document.getElementById('imagePreview').innerHTML = '';
+            alert('🎉 Item listed successfully! Check Browse to see your product.');
+            showPage('browse');
+        }
+
+        // Chat
+        function loadConversations() {
+            const list = document.getElementById('conversationsList');
+            list.innerHTML = conversations.map(conv => `
+                <div onclick="selectConversation(${conv.id})" class="p-3 rounded-lg cursor-pointer hover:bg-purple-100 transition">
+                    <p class="font-semibold text-gray-800">${conv.name}</p>
+                    <p class="text-xs text-gray-600 line-clamp-1">${conv.lastMessage}</p>
+                </div>
+            `).join('');
+        }
+
+        function selectConversation(id) {
+            currentChat = id;
+            const conv = conversations.find(c => c.id === id);
+            document.getElementById('chatHeader').innerHTML = `<p class="font-bold text-lg text-gray-800">${conv.name}</p>`;
+            document.getElementById('chatInput').classList.remove('hidden');
+            loadChatMessages();
+        }
+
+        function loadChatMessages() {
+            const messages = chatMessages[currentChat] || [];
+            const area = document.getElementById('chatMessages');
+            area.innerHTML = messages.map(msg => `
+                <div class="chat-bubble ${msg.sender === 'ai' ? 'ai' : 'user'}" style="${msg.sender === 'ai' ? 'background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; margin-right: auto; border-radius: 15px 15px 15px 0;' : 'background: #e0e7ff; color: #333; margin-left: auto; border-radius: 15px 0 15px 15px;'}">${msg.text}</div>
+            `).join('');
+            area.scrollTop = area.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            if (input.value.trim()) {
+                if (!chatMessages[currentChat]) chatMessages[currentChat] = [];
+                chatMessages[currentChat].push({ sender: 'user', text: input.value });
+                input.value = '';
+                loadChatMessages();
+            }
+        }
+
+        function handleChatKeypress(event) {
+            if (event.key === 'Enter') sendMessage();
+        }
+
+        // Soopy AI Chatbot
+        function toggleSoopy() {
+            soopyOpen = !soopyOpen;
+            document.getElementById('soopyChat').classList.toggle('hidden');
+            document.getElementById('soopyToggle').classList.toggle('hidden');
+            
+            if (soopyOpen && document.getElementById('soopyMessages').children.length === 0) {
+                addSoopyMessage('Hi there! 👋 I\'m Soopy, your AI Shopping Assistant! I can help you with product recommendations, buying/selling tips, or answer any questions. What can I help you with today?', 'ai');
+            }
+        }
+
+        function addSoopyMessage(text, sender) {
+            const container = document.getElementById('soopyMessages');
+            const bubble = document.createElement('div');
+            bubble.className = `chat-bubble ${sender}`;
+            bubble.textContent = text;
+            container.appendChild(bubble);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendToSoopy() {
+            const input = document.getElementById('soopyInput');
+            const message = input.value.trim().toLowerCase();
+            
+            if (message) {
+                addSoopyMessage(input.value, 'user');
+                input.value = '';
+
+                // Simple keyword matching for responses
+                let response = soopyResponses.default;
+                for (let key in soopyResponses) {
+                    if (message.includes(key)) {
+                        response = soopyResponses[key];
+                        break;
+                    }
+                }
+
+                setTimeout(() => {
+                    addSoopyMessage(response, 'ai');
+                }, 500);
+            }
+        }
+
+        function handleSoopyKeypress(event) {
+            if (event.key === 'Enter') sendToSoopy();
+        }
+
+        // Filter and search
+        function filterProducts() {
+            const search = document.getElementById('searchInput')?.value.toLowerCase() || '';
+            const category = document.getElementById('categoryFilter')?.value || '';
+            const condition = document.getElementById('conditionFilter')?.value || '';
+            const price = document.getElementById('priceFilter')?.value || '';
+
+            const filtered = products.filter(p => {
+                const matchesSearch = p.name.toLowerCase().includes(search) || p.description.toLowerCase().includes(search);
+                const matchesCategory = !category || p.category === category;
+                const matchesCondition = !condition || p.condition === condition;
+                let matchesPrice = true;
+                if (price === '0-1000') matchesPrice = p.price <= 1000;
+                else if (price === '1000-10000') matchesPrice = p.price >= 1000 && p.price <= 10000;
+                else if (price === '10000+') matchesPrice = p.price > 10000;
+                return matchesSearch && matchesCategory && matchesCondition && matchesPrice;
+            });
+
+            document.getElementById('productsGrid').innerHTML = filtered.length > 0 ? filtered.map(p => renderProductCard(p)).join('') : '<p class="col-span-full text-center text-gray-600">No products found</p>';
+        }
+
+        function filterByCategory(category) {
+            document.getElementById('categoryFilter').value = category;
+            showPage('browse');
+            setTimeout(() => filterProducts(), 100);
+        }
+
+        // Page navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            if (pageId === 'browse') filterProducts();
+            if (pageId === 'cart') renderCart();
+            if (pageId === 'chat') loadConversations();
+        }
+
+        function renderHome() {
+            document.getElementById('featuredProducts').innerHTML = products.slice(0, 8).map(p => renderProductCard(p)).join('');
+        }
+    </script>
+</body>
+</html>
